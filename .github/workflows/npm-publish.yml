@@ -13,11 +13,13 @@ jobs:
       # setup .npmrc file to publish to npm
       - uses: actions/setup-node@v4
         with:
-          node-version: "18.x"
+          node-version: "26.13.1"
           registry-url: "https://registry.npmjs.org"
-      - run: npm ci
-      - run: npm run build
+      - name: Install pnpm
+        run: npm install --global pnpm@12.17.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
       # scoped packages are private by default so need to add public flag
-      - run: npm publish --access public
+      - run: pnpm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

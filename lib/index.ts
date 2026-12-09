@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import path from "path";
 import { readdir } from "fs/promises";
+import { pathToFileURL } from "node:url";
 
 import { pathToRegexp } from "path-to-regexp";
 import util from "util";
@@ -34,7 +35,7 @@ export const requestMigrationMiddleware = async (
         const filePath = path.join(migrationsDir, file);
 
         try {
-          const migrationModule = await import(filePath);
+          const migrationModule = await import(pathToFileURL(filePath).href);
           const migration: Migration = migrationModule.default;
 
           const { regexp: pathRegex } = pathToRegexp(migration.path);

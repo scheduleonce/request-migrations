@@ -34,6 +34,8 @@
 
 ## Installation
 
+Requires Node.js 26.13.1 or later.
+
 ```bash
 npm install @oncehub/request-migrations
 ```
